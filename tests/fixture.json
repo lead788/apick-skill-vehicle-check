@@ -1,0 +1,46 @@
+{
+  "sampleKind": "lines",
+  "sampleFile": "sample.txt",
+  "sampleValues": [
+    "12가3456"
+  ],
+  "sampleOptions": {},
+  "mock": {
+    "/rest/vehicle_recall": {
+      "result": {
+        "recall_target": true,
+        "recall_count": 1
+      },
+      "cost": 60
+    },
+    "/rest/hipass_unpaid": {
+      "result": {
+        "unpaid_target": false,
+        "unpaid_count": 0
+      },
+      "cost": 60
+    }
+  },
+  "expect": {
+    "리콜 대상": "Y",
+    "미납 건수": 0
+  },
+  "expectedRows": [
+    {
+      "입력값": "12가3456",
+      "리콜 대상": "Y",
+      "리콜 건수": 1,
+      "미납 대상": "N",
+      "미납 건수": 0,
+      "처리상태": "완료",
+      "플래그": "리콜 대상"
+    }
+  ],
+  "expectedEndpoints": [
+    "/rest/vehicle_recall",
+    "/rest/hipass_unpaid"
+  ],
+  "expectedFirstParams": {
+    "car_no": "12가3456"
+  }
+}

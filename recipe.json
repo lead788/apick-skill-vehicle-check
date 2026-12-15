@@ -1,0 +1,90 @@
+{
+  "id": "apick-skill-vehicle-check",
+  "bin": "skill-vehicle-check",
+  "title": "차량 상태 점검 스킬",
+  "description": "차량번호로 리콜 대상 여부와 통행료 미납 여부를 한 번에 확인합니다.",
+  "usage": "<파일.txt|값...>",
+  "input": {
+    "type": "lines",
+    "normalize": "carno"
+  },
+  "options": [],
+  "steps": [
+    {
+      "id": "rc",
+      "endpoint": "/rest/vehicle_recall",
+      "params": {
+        "car_no": "{input}"
+      }
+    },
+    {
+      "id": "toll",
+      "endpoint": "/rest/hipass_unpaid",
+      "params": {
+        "car_no": "{input}"
+      }
+    }
+  ],
+  "columns": [
+    {
+      "name": "리콜 대상",
+      "path": [
+        "result.recall_target"
+      ],
+      "step": "rc",
+      "fmt": "yn"
+    },
+    {
+      "name": "리콜 건수",
+      "path": [
+        "result.recall_count"
+      ],
+      "step": "rc",
+      "fmt": "num"
+    },
+    {
+      "name": "미납 대상",
+      "path": [
+        "result.unpaid_target"
+      ],
+      "step": "toll",
+      "fmt": "yn"
+    },
+    {
+      "name": "미납 건수",
+      "path": [
+        "result.unpaid_count"
+      ],
+      "step": "toll",
+      "fmt": "num"
+    }
+  ],
+  "flags": [
+    {
+      "label": "리콜 대상",
+      "when": [
+        {
+          "col": "리콜 대상",
+          "op": "eq",
+          "value": "Y"
+        }
+      ]
+    },
+    {
+      "label": "미납 있음",
+      "when": [
+        {
+          "col": "미납 대상",
+          "op": "eq",
+          "value": "Y"
+        }
+      ]
+    }
+  ],
+  "summary": [
+    {
+      "type": "flagged",
+      "title": "조치 필요 차량"
+    }
+  ]
+}
